@@ -1,0 +1,49 @@
+/* إعدادات عامة */
+const WA_NUMBER="218931789935";   // رقم واتساب الإدارة بالصيغة الدولية بدون + ولا 0
+const FB_PAGE="LibyaAI.Robotics"; // اسم صفحة الفيس
+
+const months=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const fmt=d=>{const [y,m,day]=d.split("-").map(Number);return `${day} ${months[m-1]} ${y}`};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const imgsOf=p=>p.images&&p.images.length?p.images:(p.image?[p.image]:[]);
+const sortedPosts=()=>[...POSTS].sort((a,b)=>b.date.localeCompare(a.date));
+const postUrl=p=>`post.html#${encodeURIComponent(p.id)}`;
+
+const ICON={
+  ph:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3.5"/></svg>'
+};
+
+function cardHTML(p){
+  const imgs=imgsOf(p);
+  return `
+  <a class="act" href="${postUrl(p)}">
+    <div class="act-media">
+      ${imgs.length?`<img src="${esc(imgs[0])}" alt="" loading="lazy">`:`<div class="ph">${ICON.ph}</div>`}
+      <span class="act-tag">${esc(p.type)}</span>
+      ${p.sample?'<span class="act-tag sample">مثال</span>':''}
+      ${imgs.length>1?`<span class="act-count">${ICON.cam}${imgs.length}</span>`:''}
+    </div>
+    <div class="act-body">
+      <span class="act-date">${fmt(p.date)}</span>
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.text)}</p>
+      <span class="act-link">اقرأ المنشور ${ICON.arrow}</span>
+    </div>
+  </a>`;
+}
+
+/* الهيدر والقائمة والظهور التدريجي — مشتركة بين الصفحات */
+{
+  const head=document.querySelector(".site-head");
+  const onScroll=()=>head.classList.toggle("scrolled",scrollY>20);
+  addEventListener("scroll",onScroll,{passive:true}); onScroll();
+  const nav=document.getElementById("nav"),menuBtn=document.getElementById("menuBtn");
+  menuBtn.addEventListener("click",()=>{const o=nav.classList.toggle("open");menuBtn.setAttribute("aria-expanded",o)});
+  nav.addEventListener("click",e=>{if(e.target.tagName==="A"){nav.classList.remove("open");menuBtn.setAttribute("aria-expanded",false)}});
+  const yr=document.getElementById("yr"); if(yr) yr.textContent=new Date().getFullYear();
+}
+const rvObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");rvObs.unobserve(en.target)}}),{threshold:.12});
+const reveal=root=>root.querySelectorAll(".rv:not(.in)").forEach(el=>rvObs.observe(el));
+reveal(document);
