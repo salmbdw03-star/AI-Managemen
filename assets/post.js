@@ -7,7 +7,7 @@
 
   function show(){
     const id=decodeURIComponent(location.hash.slice(1));
-    const p=POSTS.find(x=>x.id===id);
+    const p=allPosts().find(x=>x.id===id);
     scrollTo(0,0);
     if(!p){
       document.title="المنشور غير موجود";
@@ -58,10 +58,10 @@
       };
     }
 
-    const others=sortedPosts().filter(x=>x.id!==p.id).slice(0,3);
+    const others=sortedPosts().filter(x=>x.id!==p.id).slice(-3).reverse();
     moreEl.hidden=!others.length;
     document.getElementById("moreGrid").innerHTML=others.map(cardHTML).join("");
   }
   addEventListener("hashchange",show);
-  show();
+  postsReady.then(show);
 }

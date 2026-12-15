@@ -2,6 +2,7 @@
 {
   const grid=document.getElementById("actGrid");
   const filtersEl=document.getElementById("filters");
+  postsReady.then(()=>{
   const sorted=sortedPosts();
   const cats=["الكل",...new Set(sorted.map(p=>p.type))];
   const render=cat=>{
@@ -15,6 +16,7 @@
     render(b.dataset.c);
   });
   render("الكل");
+  });
 
 
   /* المشاريع */
@@ -22,7 +24,7 @@
   const extIco='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>';
   if(projEl&&typeof PROJECTS!=="undefined"){
     projEl.innerHTML=PROJECTS.map(p=>{
-      const linked=p.post&&POSTS.find(x=>x.id===p.post);
+      const linked=p.post&&allPosts().find(x=>x.id===p.post);
       return `
       <article class="proj rv">
         <div class="proj-media">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">`:''}</div>
