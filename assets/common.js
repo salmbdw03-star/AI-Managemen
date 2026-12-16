@@ -1,3 +1,6 @@
+/* حماية: الموقع ما يتعرضش داخل موقع ثاني (iframe) */
+if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch (e) { document.documentElement.style.display = "none"; } }
+
 /* إعدادات عامة */
 const WA_NUMBER = "218931789935"; // رقم واتساب الإدارة بالصيغة الدولية بدون + ولا 0
 const FB_PAGE = "LibyaAI.Robotics"; // اسم صفحة الفيس
@@ -28,6 +31,14 @@ const esc = (s) =>
         c
       ],
   );
+/* روابط آمنة فقط: روابط الموقع نفسه أو https أو mailto/tel */
+const safeUrl = (u) => {
+  const s = String(u || "").trim();
+  if (!s) return "#";
+  if (/^(https?:|mailto:|tel:)/i.test(s)) return s;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(s) || s.startsWith("//")) return "#";
+  return s;
+};
 const imgsOf = (p) =>
   p.images && p.images.length ? p.images : p.image ? [p.image] : [];
 /* ترتيب المناشير: من الأقدم (فوق) للأحدث (تحت) حسب التاريخ — أوتوماتيك
@@ -56,9 +67,9 @@ const ICON = {
 function cardHTML(p) {
   const imgs = imgsOf(p);
   return `
-  <a class="act" href="${postUrl(p)}">
+  <a class="act" href="${postUrl(p)}" data-id="${esc(p.id)}">
     <div class="act-media">
-      ${imgs.length ? `<img src="${esc(imgs[0])}" alt="" loading="lazy">` : `<div class="ph">${ICON.ph}</div>`}
+      ${imgs.length ? `<img src="${esc(safeUrl(imgs[0]))}" alt="" loading="lazy" decoding="async">` : `<div class="ph">${ICON.ph}</div>`}
       <span class="act-tag">${esc(p.type)}</span>
       ${p.sample ? '<span class="act-tag sample">مثال</span>' : ""}
       ${imgs.length > 1 ? `<span class="act-count">${ICON.cam}${imgs.length}</span>` : ""}
@@ -80,16 +91,22 @@ function cardHTML(p) {
   onScroll();
   const nav = document.getElementById("nav"),
     menuBtn = document.getElementById("menuBtn");
-  menuBtn.addEventListener("click", () => {
-    const o = nav.classList.toggle("open");
+  const setMenu = (o) => {
+    nav.classList.toggle("open", o);
+    menuBtn.classList.toggle("on", o);
     menuBtn.setAttribute("aria-expanded", o);
-  });
+  };
+  menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
   nav.addEventListener("click", (e) => {
-    if (e.target.tagName === "A") {
-      nav.classList.remove("open");
-      menuBtn.setAttribute("aria-expanded", false);
-    }
+    if (e.target.closest("a")) setMenu(false);
   });
+  document.addEventListener("click", (e) => {
+    if (nav.classList.contains("open") && !nav.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false);
+  });
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
+  });
+  matchMedia("(min-width:1021px)").addEventListener("change", (m) => { if (m.matches) setMenu(false); });
   const yr = document.getElementById("yr");
   if (yr) yr.textContent = new Date().getFullYear();
 }

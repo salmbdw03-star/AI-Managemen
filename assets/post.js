@@ -11,7 +11,7 @@
     scrollTo(0,0);
     if(!p){
       document.title="المنشور غير موجود";
-      root.innerHTML=`<div class="empty"><h1>المنشور هذا مش موجود</h1><p>ممكن انحذف أو الرابط فيه غلط.</p><a class="btn btn-ghost" href="index.html#activities" style="margin-top:24px">ارجع للأنشطة</a></div>`;
+      root.innerHTML=`<div class="empty"><h1>المنشور هذا مش موجود</h1><p>ممكن انحذف أو الرابط فيه غلط.</p><a class="btn btn-ghost" href="index.html#activities">ارجع للأنشطة</a></div>`;
       moreEl.hidden=true; return;
     }
     document.title=`${p.title} | الإدارة العامة للروبوتات والذكاء الاصطناعي`;
@@ -22,22 +22,22 @@
         <a href="index.html#activities">أنشطتنا</a><span aria-hidden="true">/</span>
         <span>${esc(p.type)}</span>
       </nav>
-      <div class="post-meta"><span class="pill">${esc(p.type)}</span><span>${fmt(p.date)}</span>${p.sample?'<span class="pill" style="color:var(--amber)">مثال</span>':''}</div>
+      <div class="post-meta"><span class="pill">${esc(p.type)}</span><span>${fmt(p.date)}</span>${p.sample?'<span class="pill sample">مثال</span>':''}</div>
       <h1 class="post-title">${esc(p.title)}</h1>
       ${imgs.length?`
       <div class="gallery">
-        <div class="g-track" id="gTrack">${imgs.map((src,i)=>`<img src="${esc(src)}" alt="${esc(p.title)} — صورة ${i+1}" ${i?'loading="lazy"':''}>`).join("")}</div>
+        <div class="g-track" id="gTrack">${imgs.map((src,i)=>`<img src="${esc(safeUrl(src))}" alt="${esc(p.title)} — صورة ${i+1}" decoding="async" ${i?'loading="lazy"':''}>`).join("")}</div>
         ${imgs.length>1?`
         <button class="g-btn g-prev" type="button" aria-label="الصورة السابقة">${chev("M9 6l6 6-6 6")}</button>
         <button class="g-btn g-next" type="button" aria-label="الصورة التالية">${chev("M15 6l-6 6 6 6")}</button>
         <div class="g-dots">${imgs.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join("")}</div>`:''}
       </div>
-      ${imgs.length>1?`<div class="g-thumbs">${imgs.map((src,i)=>`<button type="button" class="${i?'':'on'}" data-i="${i}" aria-label="صورة ${i+1}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join("")}</div>`:''}
+      ${imgs.length>1?`<div class="g-thumbs">${imgs.map((src,i)=>`<button type="button" class="${i?'':'on'}" data-i="${i}" aria-label="صورة ${i+1}"><img src="${esc(safeUrl(src))}" alt="" loading="lazy"></button>`).join("")}</div>`:''}
       `:''}
       <div class="post-text"></div>
       <div class="post-ctas">
-        ${p.cta&&p.cta.url?`<a class="post-cta alt" href="${esc(p.cta.url)}" target="_blank" rel="noopener">${esc(p.cta.label||"زور الرابط")}</a>`:''}
-        <a class="post-cta" href="${esc(p.link||"https://www.facebook.com/"+FB_PAGE)}" target="_blank" rel="noopener">${fbIco} شاهد المنشور على الصفحة الرسمية</a>
+        ${p.cta&&p.cta.url?`<a class="post-cta alt" href="${esc(safeUrl(p.cta.url))}" target="_blank" rel="noopener noreferrer">${esc(p.cta.label||"زور الرابط")}</a>`:''}
+        <a class="post-cta" href="${esc(safeUrl(p.link||"https://www.facebook.com/"+FB_PAGE))}" target="_blank" rel="noopener noreferrer">${fbIco} شاهد المنشور على الصفحة الرسمية</a>
       </div>
       <a class="post-back" href="index.html#activities">${chev("M5 12h14M13 6l6 6-6 6")} كل الأنشطة</a>`;
     root.querySelector(".post-text").textContent=p.full||p.text;
