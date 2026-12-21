@@ -612,6 +612,30 @@ const POSTS = [
 أسبوع العطاء الجامعي.. محطات تتجدد، وأثر يمتد.`,
     images:["images/giving-week-liu/1.jpg","images/giving-week-liu/2.jpg","images/giving-week-liu/3.jpg","images/giving-week-liu/4.jpg","images/giving-week-liu/5.jpg"],
     link:"https://facebook.com/share/p/1E9EAkyZbc"
+  },
+  {
+    id:"students-homeland-campaign",
+    type:"إعلان",
+    title:"حملة «طلاب الوطن»: معًا نحافظ على إرثنا الحضاري",
+    date:"2026-12-21",
+    text:"حملة تطوعية لتنظيف المواقع الأثرية وتركيب لافتات تعريفية في شحات وسوسة وطلميثة وتوكرة وقصر ليبيا، والتسجيل مفتوح للطلبة.",
+    full:`بتنظيم مكتب التعليم الخاص والإدارة العامة للروبوتات والذكاء الاصطناعي بالاتحاد العام لطلاب ليبيا، وتحت إشراف الاتحاد العام لطلاب ليبيا.
+
+حملة طلاب الوطن
+معًا نحافظ على إرثنا الحضاري
+
+في إطار تعزيز المسؤولية الوطنية والعمل التطوعي، تهدف الحملة إلى:
+• تنظيف المواقع الأثرية والمعالم التاريخية.
+• تركيب لافتات تعريفية وإرشادية للمعالم الأثرية.
+• المحافظة على الموروث الحضاري والهوية الوطنية.
+• تعزيز دور الطلبة والشباب في خدمة المجتمع والعمل التطوعي.
+
+للتسجيل والمشاركة اضغط على زر «سجّل في الحملة».
+
+معًا نصنع الأثر، ونحافظ على تاريخ وطننا.`,
+    images:["images/students-homeland-campaign/1.jpg"],
+    link:"https://www.facebook.com/share/p/1MeQ2rtd3Q/",
+    cta:{label:"سجّل في الحملة", url:"https://docs.google.com/forms/d/e/1FAIpQLScJjojHHE-Wf7lOlfd-V8Prhhmzeak1XeHwcsikTifCHIyvhw/viewform"}
   }
 ];
 
